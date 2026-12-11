@@ -9,7 +9,7 @@ Conception, réglage et analyse d'une chaîne de mesure complète : une lame d'a
 > [!NOTE]
 > Ce projet est publié tel qu'il a été soumis à l'évaluation (note obtenue : **18,5/20**). Il peut donc comporter des erreurs ou des approximations, qui n'ont pas été corrigées depuis.
 
-![Banc de mesure](images/banc de mesure.png)
+![Banc de mesure](images/banc_de_mesure.png)
 
 ## Sommaire
 
