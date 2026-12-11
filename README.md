@@ -28,7 +28,7 @@ Mesurer la **flèche** (en mm) d'une lame d'aluminium soumise à une force, à p
 
 ## Équipe
 
-| Nom | Parties traitées |
+| Nom | LinkedIn | Parties traitées |
 |---|---|
 | Clément Chataigner | [LinkedIn](https://www.linkedin.com/in/clement-chataigner/) | Présentation du projet, jauge de contrainte |
 | Cyprien Deveze | [LinkedIn](https://www.linkedin.com/in/cyprien-deveze/) | Pont de Wheatstone, amplificateur d'instrumentation |
@@ -54,9 +54,9 @@ $$\varepsilon_{max} = \frac{3\,e\,l}{2\,L^3}\, f$$
 
 | Symbole | Signification | Valeur |
 |---|---|---|
-| $e$ | épaisseur de la lame | 3 mm |
-| $l$ | distance jauge – point d'application de la force | 225 mm |
-| $L$ | distance point d'application – encastrement | 250 mm |
+| *e* | épaisseur de la lame | 3 mm |
+| *l* | distance jauge – point d'application de la force | 225 mm |
+| *L* | distance point d'application – encastrement | 250 mm |
 
 Sensibilité du corps d'épreuve : S<sub>CE</sub> = 3el / 2L³ = 6,48·10⁻² mm/m par mm de flèche.
 
@@ -94,13 +94,13 @@ $$S_{th} = S_{CE}\times S_{jauge}\times S_{PdW}\times S_{ampli} = 6{,}48\cdot10^
 
 Mesures de la tension de sortie en fonction de la flèche (données brutes dans [`data/mesures.xlsx`](data/mesures.xlsx)) :
 
-| Configuration | Équation | R² | Sensibilité |
+| Configuration | Équation (U en mV, f en mm) | R² | Sensibilité |
 |---|---|---|---|
-| Sans amplificateur | $U = 0{,}1715\,f - 0{,}0185$ | 0,9997 | 0,1715 mV/mm |
-| Avec amplificateur | $U = 8{,}7448\,f + 0{,}3982$ | 0,9999 | 8,74 mV/mm |
+| Sans amplificateur | U = 0,1715·f − 0,0185 | 0,9997 | 0,1715 mV/mm |
+| Avec amplificateur | U = 8,7448·f + 0,3982 | 0,9999 | 8,74 mV/mm |
 
-![Tension en fonction de la flèche(sans AOP)](images/courbe-tension-fleche-sans-aop.png)
-![Tension en fonction de la flèche(avec AOP)](images/courbe-tension-fleche-avec-aop.png)
+![Tension en fonction de la flèche (sans AI)](images/courbe-tension-fleche-sans-ai.png)
+![Tension en fonction de la flèche (avec AI)](images/courbe-tension-fleche-avec-ai.png)
 
 - La réponse est **linéaire** dans les deux cas (R² > 0,999).
 - Gain réel de l'amplificateur : 8,7448 / 0,1715 ≈ 51, contre un gain visé de 100.
@@ -139,13 +139,13 @@ loop()
     Afficher la flèche et la tension sur l'écran OLED
 ```
 
-Le code source se trouve dans [`programme/`](programme/).
+Le code source se trouve dans [`programme/`](programme/). Le programme présenté n'est pas à jour.
 
 ## Problèmes rencontrés et analyse
 
 - **Gain de l'amplificateur insuffisant** : environ 51 mesuré (≈ 64 lors de la première séance) pour un gain visé de 100. La tension de sortie est donc plus faible que prévu.
 - **Sources d'erreur identifiées** : amplificateur d'instrumentation, effets de la température, utilisation d'une seule jauge.
-- **Système différents** : La jauge et les résistances ne sont pas les mêmes systèmes. Donc la jauge ne subit pas les effets extérieurs au même titre que les résistances.
+- **Systèmes différents** : La jauge et les résistances ne sont pas les mêmes systèmes. Donc la jauge ne subit pas les effets extérieurs au même titre que les résistances.
 
 ## Pistes d'amélioration
 
