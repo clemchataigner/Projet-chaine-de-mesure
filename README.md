@@ -58,25 +58,29 @@ $$\varepsilon_{max} = \frac{3\,e\,l}{2\,L^3}\, f$$
 | $l$ | distance jauge – point d'application de la force | 225 mm |
 | $L$ | distance point d'application – encastrement | 250 mm |
 
-Sensibilité du corps d'épreuve : $S_{CE} = \dfrac{3el}{2L^3} = 6{,}48\cdot10^{-2}$ mm/m par mm de flèche.
+Sensibilité du corps d'épreuve : S<sub>CE</sub> = 3el / 2L³ = 6,48·10⁻² mm/m par mm de flèche.
 
 ### 2. Jauge de contrainte
-
+ 
 Capteur **résistif** : sa résistance dépend de sa longueur, donc de la déformation du corps d'épreuve.
-
-$$R = \rho\,\frac{l}{S} \qquad\qquad \frac{\Delta R}{R_0} = K\,\frac{\Delta L}{L_0}$$
-
-- $R_0 = 120\ \Omega \pm 0{,}2\ \%$ (120,04 Ω mesurée)
-- Facteur de jauge $K \approx 2{,}01 \pm 0{,}1\ \%$ (donnée constructeur) – c'est la sensibilité de la jauge
-- Problème : la variation de $R$ est très faible, d'où le pont de Wheatstone.
-
+ 
+$$R = \rho\,\frac{l}{S}$$
+ 
+$$\frac{\Delta R}{R_0} = K\,\frac{\Delta L}{L_0}$$
+ 
+- Résistance initiale : R<sub>0</sub> = 120 Ω ± 0,2 % (120,04 Ω mesurée)
+- Facteur de jauge : K ≈ 2,01 ± 0,1 % (donnée constructeur), qui correspond à la sensibilité de la jauge
+- Problème : la variation de R est très faible, d'où le pont de Wheatstone.
+ 
 ### 3. Pont de Wheatstone
-
-Il convertit la variation de résistance en tension. Le pont est équilibré au repos (réglage du zéro avec le module à potentiomètre), puis la variation de $R_2$ le déséquilibre :
-
-$$dU_{AB} = \frac{e_s}{4}\times\frac{dR_2}{R_0} \qquad \text{avec } e_s = 5\ \text{V},\ R_0 = 120\ \Omega$$
-
-Sensibilité : $S_{PdW} = \dfrac{e_s}{4} = 1{,}25$
+ 
+Il convertit la variation de résistance en tension. Le pont est équilibré au repos (réglage du zéro avec le module à potentiomètre), puis la variation de R<sub>2</sub> le déséquilibre :
+ 
+$$dU_{AB} = \frac{e_s}{4}\times\frac{dR_2}{R_0}$$
+ 
+- Tension d'alimentation : e<sub>s</sub> = 5 V
+- Résistance initiale : R<sub>0</sub> = 120 Ω
+- Sensibilité : S<sub>PdW</sub> = e<sub>s</sub> / 4 = 1,25
 
 ### 4. Amplificateur d'instrumentation
 
@@ -99,21 +103,23 @@ Mesures de la tension de sortie en fonction de la flèche (données brutes dans 
 ![Tension en fonction de la flèche(avec AOP)](images/courbe-tension-fleche-avec-aop.png)
 
 - La réponse est **linéaire** dans les deux cas (R² > 0,999).
-- Gain réel de l'amplificateur : $\dfrac{8{,}7448}{0{,}1715} \approx 51$, contre un gain visé de 100.
-- Sensibilité expérimentale $S_{exp} \approx 8{,}3$ mV/mm, nettement sous la sensibilité théorique $S_{th} \approx 19$ mV/mm : l'écart vient presque entièrement du gain insuffisant de l'amplificateur.
+- Gain réel de l'amplificateur : 8,7448 / 0,1715 ≈ 51, contre un gain visé de 100.
+- Sensibilité expérimentale : S<sub>exp</sub> ≈ 8,3 mV/mm, nettement sous la sensibilité théorique S<sub>th</sub> ≈ 19 mV/mm. L'écart vient presque entièrement du gain insuffisant de l'amplificateur.
 
 ## Acquisition avec Arduino
 
 La tension de sortie de la chaîne est lue sur l'entrée analogique A0 d'une carte Arduino, puis affichée sur un écran OLED (flèche et tension).
 
 ### Protection de l'entrée : limiteur de tension
-
+ 
 Un montage à diode limite la tension envoyée à l'Arduino. Un pont diviseur (10 kΩ / 56 kΩ sous 5 V) fournit une tension de consigne :
-
-$$V_{consigne} = \frac{56\text{ k}\Omega}{10\text{ k}\Omega + 56\text{ k}\Omega}\times 5\text{ V} \approx 4{,}24\text{ V}\quad(4{,}28\text{ V mesurée})$$
-
-- $V_{capteur} < V_{consigne}$ : la diode est bloquée, la sortie vaut $V_{capteur}$.
-- $V_{capteur} > V_{consigne}$ : la diode conduit, la sortie est écrêtée à $V_{consigne} + V_{AK}$.
+ 
+$$V_{consigne} = \frac{R_{56k}}{R_{10k}+R_{56k}}\times V_{5V}$$
+ 
+Application numérique : V<sub>consigne</sub> = 56 / (10 + 56) × 5 ≈ 4,24 V (4,28 V mesurée).
+ 
+- Si V<sub>capteur</sub> < V<sub>consigne</sub> : la diode est bloquée, la sortie vaut V<sub>capteur</sub>.
+- Si V<sub>capteur</sub> > V<sub>consigne</sub> : la diode conduit, la sortie est écrêtée à V<sub>consigne</sub> + V<sub>AK</sub>.
 
 ### Algorithme
 
