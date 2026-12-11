@@ -28,11 +28,9 @@ Mesurer la **flèche** (en mm) d'une lame d'aluminium soumise à une force, à p
 
 ## Équipe
 
-| Nom | LinkedIn | Parties traitées |
-|---|---|
-| Clément Chataigner | [LinkedIn](https://www.linkedin.com/in/clement-chataigner/) | Présentation du projet, jauge de contrainte |
-| Cyprien Deveze | [LinkedIn](https://www.linkedin.com/in/cyprien-deveze/) | Pont de Wheatstone, amplificateur d'instrumentation |
-| Noah Onolfo | [LinkedIn](https://www.linkedin.com/in/noah-onolfo-646b19359/) | Acquisition Arduino, analyse des problèmes |
+Clément Chataigner · [LinkedIn](https://www.linkedin.com/in/clement-chataigner/) · Présentation du projet, jauge de contrainte  
+Cyprien Deveze · [LinkedIn](https://www.linkedin.com/in/cyprien-deveze/) · Pont de Wheatstone, amplificateur d'instrumentation  
+Noah Onolfo · [LinkedIn](https://www.linkedin.com/in/noah-onolfo-646b19359/) · Acquisition Arduino, analyse des problèmes  
 
 ## La chaîne de mesure
 
